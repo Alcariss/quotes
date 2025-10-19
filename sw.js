@@ -1,15 +1,15 @@
-const CACHE_NAME = 'sons-quotes-v1';
+const CACHE_NAME = 'sons-quotes-v2';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon-16.png',
-  '/icon-32.png',
-  '/icon-120.png',
-  '/icon-152.png',
-  '/icon-180.png',
-  '/icon-192.png',
-  '/icon-512.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-16.png',
+  './icon-32.png',
+  './icon-120.png',
+  './icon-152.png',
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 // Install Service Worker
@@ -63,7 +63,7 @@ self.addEventListener('fetch', (event) => {
             }
             // If not in cache and it's the main page, return index.html
             if (event.request.mode === 'navigate') {
-              return caches.match('/index.html');
+              return caches.match('./index.html');
             }
             throw new Error('No cached version available');
           });
